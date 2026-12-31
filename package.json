@@ -1,0 +1,63 @@
+{
+  "name": "ai-token-guard",
+  "version": "0.1.0",
+  "description": "Inspect AI requests locally for duplicated input, text-encoded files and context overflow before sending.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.mn.md",
+    "bin",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "demo": "npm run build && node examples/run.mjs",
+    "playground": "npm run build && node scripts/playground.mjs",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3"
+  },
+  "bin": {
+    "ai-token-guard": "bin/guard.mjs"
+  },
+  "author": "nomingaming",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nomingaming/ai-token-guard.git"
+  },
+  "homepage": "https://github.com/nomingaming/ai-token-guard#readme",
+  "bugs": {
+    "url": "https://github.com/nomingaming/ai-token-guard/issues"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "tokens",
+    "context-window",
+    "token-budget",
+    "ai-sdk",
+    "typescript",
+    "cli"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

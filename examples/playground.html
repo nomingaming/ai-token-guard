@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>AI Token Guard · Хүсэлт шалгах</title>
+<style>
+*{box-sizing:border-box} :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#192d35;background:#f3f6f6;--edge:#d9e3e4;--teal:#067367;--muted:#546875;--mono:ui-monospace,Menlo,Consolas,monospace}
+body,h1,h2,p{margin:0}body{font-size:14px;line-height:1.5}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;font-weight:600;border:1px solid var(--edge);background:#fff;border-radius:9px;padding:8px 13px;font-size:13px}button:hover{background:#eefbf7;border-color:#77b5ad}button[aria-pressed=true]{background:#115b51;color:#fff;border-color:#115b51}button:disabled{opacity:.6;cursor:auto}:focus-visible{outline:3px solid #40bca9;outline-offset:2px}
+main,header{width:min(1180px,94%);margin:auto}header,.row,.brand,.local,.switches,.legend,.metric,.frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row,.frow{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid var(--edge)}.brand{font-size:20px;font-weight:720;letter-spacing:-.6px}.brand svg{width:32px;height:35px}.local{color:var(--teal);font-size:13px;font-weight:600;gap:7px}.local:before,.key:before{content:"";height:8px;width:8px;display:inline-block;background:currentColor;border-radius:50%}
+h1{font-size:clamp(24px,3vw,36px);letter-spacing:-.035em;line-height:1.18;font-weight:700}h2{font-size:16px;letter-spacing:-.2px}small,.note{font-size:13px;color:var(--muted)}.intro{margin:25px 0 22px}.intro p{margin-top:8px}.switches{margin-bottom:15px;gap:7px}.switches span{font-size:13px;color:var(--muted);margin-right:4px}
+.workspace{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:18px}section,aside{min-width:0}.card,.meter{border-radius:18px;background:white;border:1px solid var(--edge);padding:20px;box-shadow:0 3px 6px #16344305}.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}label{font-size:13px;font-weight:600}input{width:100%;display:block;min-width:0;background:#f6f9fa;padding:9px 12px;border:1px solid var(--edge);border-radius:8px;margin-top:5px;font:600 16px var(--mono)}.code{background:#132933;border-radius:12px;overflow:hidden;color:#e9f4f5}.code .row{padding:12px 16px;border-bottom:1px solid #ffffff1c}.code .row label{font:600 13px var(--mono);color:#a6ead9}.code button{color:#d7e6ea;background:transparent;border:none;padding:3px 6px;font-size:12px}.code button:hover{background:#26434d}textarea{display:block;resize:vertical;width:100%;height:clamp(300px,43vh,530px);min-height:140px;background:transparent;border:0;font:13px/1.65 var(--mono);padding:15px 17px;overflow-wrap:anywhere;white-space:pre-wrap;tab-size:2;caret-color:#63e3be;color-scheme:dark}textarea:focus-visible{outline-offset:-3px}.footer{margin-top:14px}#bytes{font:12px var(--mono);color:var(--muted)}
+.meter{background:#104d47;color:white;border:none}.meter h2{font-size:14px;font-weight:550;color:#cfebe4}#status{font-size:12px;font-weight:650;color:#c4f9d1;background:#23695f;padding:4px 11px;border-radius:20px}#status[data-state=over]{background:#ffdbd1;color:#853820}#status[data-state=warning],#status[data-state=unknown]{background:#ffebc3;color:#734009}.metric{align-items:baseline;margin:10px 0;gap:12px}.metric strong{font-size:40px;line-height:1.25;letter-spacing:-1px;font-variant-numeric:tabular-nums}.metric span{font-size:13px;color:#d3ebe7}#delta{font:13px var(--mono);color:#dcfff8}
+.bar{display:flex;border-radius:5px;background:#487873;overflow:hidden;height:14px;position:relative}.bar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(5% - 2px),#104d47 calc(5% - 2px),#104d47 5%)}#in{background:#69e9c3}#out{background:#ffcd81}.legend{font-size:12px;margin-top:13px;justify-content:space-between}.key:before{margin-right:7px;background:#69e9c3}.key:nth-child(2):before{background:#ffcd81}.key:nth-child(3):before{background:#94b7b4}.key b{font:600 13px var(--mono)}
+aside .card{margin-top:14px}.count{background:#edf3f4;border-radius:6px;padding:2px 8px;font-size:12px;color:#475f68}.issue{margin-top:12px;border-radius:10px;padding:13px 14px;background:#fff5e4;color:#703d15}.issue p{font-size:13px;margin-top:4px}.issue[data-kind="over-budget"],#error{color:#95372a;background:#fff0ec}.issue[data-kind="ok"]{background:#eaf9f4;color:#056255}.issue code{display:block;margin-top:6px;overflow-wrap:anywhere;font:12px/1.5 var(--mono)}.frow{margin-top:14px;flex-wrap:nowrap;font:12px/1.42 var(--mono)}.frow span:first-child{overflow-wrap:anywhere}.frow span:last-child{white-space:nowrap;color:var(--muted)}.track{height:5px;border-radius:4px;background:#edf2f2;margin-top:6px;overflow:hidden}.track div{height:100%;background:#16917e;border-radius:4px}#fields,#issues{max-height:320px;overflow:auto}#fields p{margin-top:12px}#error{margin-top:12px;padding:12px;border-radius:9px}.bottom{margin:20px 0 30px;font-size:13px;color:var(--muted);max-width:840px}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.card,.meter{padding:16px}textarea{height:220px}header{padding:16px 0}.intro{margin:20px 0 15px}.switches span{display:none}.switches button{flex:1 1 auto}.settings{margin:12px 0}.metric strong{font-size:34px}}
+@media(max-width:480px){header,main{width:94%}.brand{font-size:17px;gap:6px}.brand svg{width:26px;height:30px}.local{font-size:11px}.switches{display:grid;grid-template-columns:1fr 1fr}.card,.meter{padding:14px}.settings{gap:9px}label{font-size:12px}.footer button{padding:8px 10px}.legend{gap:7px}.intro .note{font-size:13px}.workspace{gap:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 34 38" fill="none" aria-hidden="true"><path fill="#115b51" d="m17 1 15 6v11c0 9-6 15-15 19C8 33 2 27 2 18V7Z"/><path d="M10 19v3m7-11v15m7-11v6" stroke="#83f1ca" stroke-width="3.7" stroke-linecap="round"/></svg>AI Token Guard</div>
+  <div class="local">Офлайн горим</div>
+</header>
+<main>
+  <div class="intro"><h1>Хүсэлтийн токеныг шалгах</h1><p class="note">Жишээ сонгох эсвэл JSON хүсэлтээ оруулна уу. Өөрчлөх бүрд тооцоо шинэчлэгдэнэ.</p></div>
+  <div class="switches" role="group" aria-label="Жишээ сонгох">
+    <span>Жишээ</span>
+    <button data-sample="duplicate">Давхардсан текст</button>
+    <button data-sample="base64">Base64 өгөгдөл</button>
+    <button data-sample="tool">Урт үр дүн</button>
+    <button data-sample="clean">Богино хүсэлт</button>
+  </div>
+  <div class="workspace">
+    <section class="card">
+      <div class="row"><h2>Хүсэлт</h2><small>Токеноор</small></div>
+      <div class="settings">
+        <label>Нийт хязгаар<input type="number" id="context" value="4096" min="1" required></label>
+        <label>Хариултын нөөц<input type="number" id="reserve" value="1024" min="0" required></label>
+      </div>
+      <div class="code">
+        <div class="row"><label for="json">request.json</label><div><button id="pretty">Цэгцлэх</button><button id="clear">Арилгах</button></div></div>
+        <textarea id="json" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder='{"messages": []}'></textarea>
+      </div>
+      <p role="alert" id="error" hidden></p>
+      <div class="row footer"><span id="bytes"></span><button id="compare">Харьцуулах суурь болгох</button></div>
+      <p class="note footer" id="compareNote" hidden></p>
+    </section>
+    <aside aria-label="Шалгалтын дүн">
+      <div class="meter" aria-live="polite">
+        <div class="row"><h2>Оролтын токен</h2><span id="status"></span></div>
+        <div class="metric"><strong id="tokens"></strong><span id="total"></span><span id="delta"></span></div>
+        <div aria-hidden="true" class="bar"><div id="in"></div><div id="out"></div></div>
+        <div class="legend">
+          <span class="key">Оролт <b id="percent"></b></span>
+          <span class="key">Нөөц <b id="reserved"></b></span>
+          <span class="key"><span id="leftLabel">Үлдэгдэл</span> <b id="left"></b></span>
+        </div>
+      </div>
+      <section class="card"><div class="row"><h2>Шалгалтын дүн</h2><span class="count" id="count"></span></div><div id="issues"></div></section>
+      <section class="card"><div class="row"><h2>Талбар бүрийн хэрэглээ</h2><small>Токен</small></div><div id="fields"></div></section>
+    </aside>
+  </div>
+  <p class="bottom">Тооцоолол зөвхөн таны төхөөрөмж дээр хийгдэнэ. Хүсэлтийг хадгалахгүй, сүлжээгээр илгээхгүй. Токены тоо нь ойролцоо утга бөгөөд загвар бүрийн бодит тооцооноос зөрж болно.</p>
+</main>
+<script>/*BUNDLED_GUARD*/</script>
+<script>
+const excerpt = Array.from({length: 8}, (_, i) =>
+  (i+1) + "-р хэсэг. Номын санд " + (39 + 3*i) + " ном шинээр ирлээ. Уншигчид бүтээлээ цахимаар захиалах боломжтой."
+).join("\n")
+const samples = {
+  duplicate: {messages:[
+    {role:"system",content:"Тайланг дүгнэхдээ нэг хэсгийг хоёр удаа бүү тооц."},
+    {role:"user",content:excerpt},
+    {role:"user",content:excerpt},
+    {role:"user",content:"Нийт хэдэн ном ирсэн бэ?"}
+  ]},
+  base64: {messages:[
+    {role:"user",content:"Хавсаргасан мэдээллийг дүгнэ."},
+    {role:"user",content:"QWkgVG9rZW4gR3VhcmQgZGVtby4g".repeat(256)}
+  ]},
+  tool: {messages:[
+    {role:"user",content:"Хамгийн олон номтой гурван салбарыг жагсаа."},
+    {role:"assistant",tool_calls:[{id:"branches",type:"function",function:{name:"list_branches",arguments:"{}"}}]},
+    {role:"tool", tool_call_id:"branches", content:JSON.stringify(
+      Array.from({length:480}, (_,i)=>({branch:i+1,books:873+((i*37)%2113),status:"open"}))
+    )}
+  ]},
+  clean: {messages:[
+    {role:"system",content:"Монгол хэлээр товч хариул."},
+    {role:"user",content:"Өнөөдөр номын санд 42 ном ирж, 15 номыг уншигчдад өгсөн. Хэдэн ном үлдсэн бэ?"}
+  ]}
+}
+// UI
+const $ = id => document.getElementById(id)
+const format = n => n.toLocaleString("en-US")
+const signed = n => (n > 0 ? "+" : "") + format(n)
+const buttons = document.querySelectorAll("[data-sample]")
+const labels = {ok:"Хязгаарт багтсан", warning:"Анхаарах зүйлтэй", over:"Хязгаар хэтэрсэн", unknown:"Дутуу тооцоо"}
+const advice = {
+  duplicate:["Давхардсан агуулга","Ижил агуулга дахин оржээ. Давталт шаардлагагүй бол нэгийг нь хасна уу."],
+  "large-tool":["Хэрэгслийн үр дүн хэт урт","Хэрэгтэй мөр, баганаа шүүж, зөвхөн тэдгээрийг хүсэлтэд оруулаарай."],
+  "base64-text":["Текст доторх Base64 өгөгдөл","Файлыг текстэд оруулахын оронд загварын дэмждэг хавсралтын хэлбэрийг ашиглаарай."],
+  "over-budget":["Токены хязгаар хэтэрсэн","Хүсэлтээ богиносгох эсвэл хариултад нөөцөлсөн токеноо багасгаарай."],
+  "unknown-cost":["Токен тооцох боломжгүй хэсэг","Үлдэгдэлд энэ хэсгийг оруулаагүй. Загварын үйлчилгээгээр давхар шалгаарай."],
+  growth:["Токены хэрэглээ өссөн","Суурь хүсэлттэй харьцуулахад ямар талбар өссөнийг доороос харна уу."]
+}
+let report, previous, timer
+function add(parent, tag, text = "", style = "") {
+  const node = document.createElement(tag)
+  node.textContent = text
+  node.className = style
+  parent.append(node)
+  return node
+}
+function showIssues(items) {
+  const list = $("issues")
+  list.replaceChildren()
+  $("count").textContent = items.length
+  if (!items.length) {
+    add(list,"div","Илэрсэн асуудалгүй","issue").dataset.kind = "ok"
+  }
+  for (const issue of items.slice(0,100)) {
+    const [title,detail] = advice[issue.code] || [issue.code,""]
+    const item = add(list,"div","","issue")
+    item.dataset.kind = issue.code
+    add(item,"strong", title + (issue.tokens ? " · " + format(issue.tokens) + " токен" : ""))
+    if (issue.code==="duplicate" && issue.tokens) {
+      add(item,"p","Энэ давталтыг хасвал ойролцоогоор " + format(issue.tokens) + " токен хэмнэнэ. Хоёр талбарыг шалгаарай.")
+    } else { add(item,"p",detail) }
+    add(item,"code",[issue.path, issue.relatedPath].filter(Boolean).join(" ↔ "))
+  }
+  if (items.length > 100) add(list,"p","Эхний 100 асуудлыг харуулав.","note")
+}
+function showFields(fields) {
+  const list = $("fields")
+  list.replaceChildren()
+  const ordered = [...fields].sort((a,b) => (b.tokens ?? -1) - (a.tokens ?? -1))
+  const max = ordered[0]?.tokens || 1
+  for (const field of ordered.slice(0,100)) {
+    const row = add(list,"div","","frow")
+    add(row,"span",field.path)
+    const delta = field.deltaTokens ? " (" + signed(field.deltaTokens) + ")" : ""
+    add(row,"span",field.tokens === null ? "Тодорхойгүй" : format(field.tokens) + delta)
+    if (field.tokens !== null) add(add(list,"div","","track"),"div").style.width = (100*field.tokens/max) + "%"
+  }
+  if (!fields.length) add(list,"p","Тооцох талбар олдсонгүй.","note")
+  if (fields.length > 100) add(list,"p","Хамгийн их токен ашигласан 100 талбарыг харуулав.","note")
+}
+function draw(r) {
+  const ratio = r.inputTokens/r.contextWindow
+  const inShare = Math.min(100,ratio*100)
+  $("status").textContent = labels[r.status]
+  $("status").dataset.state = r.status
+  $("tokens").textContent = "≈ " + format(r.inputTokens)
+  $("bytes").textContent = format(r.bytes) + " байт"
+  $("total").textContent = "Нийт хязгаар " + format(r.contextWindow)
+  $("delta").textContent = r.deltaTokens == null ? "" : "Δ " + signed(r.deltaTokens)
+  $("percent").textContent = (ratio*100).toFixed(1) + "%"
+  $("reserved").textContent = format(r.reservedTokens)
+  $("leftLabel").textContent = r.remainingTokens < 0 ? "Хэтрэлт" : r.status==="unknown" ? "Түр үлдэгдэл" : "Үлдэгдэл"
+  $("left").textContent = format(Math.abs(r.remainingTokens))
+  $("in").style.width = inShare + "%"
+  $("out").style.width = Math.min(100-inShare,100*r.reservedTokens/r.contextWindow) + "%"
+  showIssues(r.issues)
+  showFields(r.fields)
+}
+function fail(message) {
+  report = undefined
+  $("compare").disabled = !previous
+  $("error").hidden = false
+  $("error").textContent = message
+  $("status").textContent = "Тооцоолоогүй"
+  $("status").dataset.state = "unknown"
+  for(const id of ["tokens","bytes","total","delta","percent","reserved","left","count","issues","fields"]) $(id).textContent = "—"
+  $("in").style.width = $("out").style.width = "0"
+}
+function run(pretty = false) {
+  clearTimeout(timer)
+  if (typeof TokenGuard === "undefined") return fail("Жишээг ажиллуулахын тулд багцалсан HTML файлыг нээнэ үү.")
+  const source = $("json").value.trim()
+  if (!source) return fail("Жишээ сонгох эсвэл JSON хүсэлтээ оруулна уу.")
+  let request
+  try { request = JSON.parse(source) }
+  catch { return fail("JSON хэлбэр буруу байна. Хашилт, хаалт, таслалыг шалгана уу.") }
+  if (!request || typeof request !== "object" || Array.isArray(request)) return fail("JSON хүсэлт нь { } хаалттай объект байх ёстой.")
+  const contextWindow = $("context").valueAsNumber
+  const reserveTokens = $("reserve").valueAsNumber
+  if (!Number.isSafeInteger(contextWindow) || contextWindow < 1 || !Number.isSafeInteger(reserveTokens) || reserveTokens < 0)
+    return fail("Нийт хязгаарт 1-ээс, хариултын нөөцөд 0-ээс багагүй бүхэл тоо оруулна уу.")
+  try {
+    if (pretty) $("json").value = JSON.stringify(request,null,2)
+    report = TokenGuard.analyzeRequest(request,{contextWindow,reserveTokens,previous})
+  } catch { return fail("Хүсэлтийг тооцож чадсангүй. Бүтэц болон утгуудыг шалгана уу.") }
+  $("error").hidden = true
+  $("compare").disabled = false
+  draw(report)
+}
+function load(key) {
+  $("json").value = JSON.stringify(samples[key],null,2)
+  $("json").scrollTop = 0
+  for (const button of buttons) button.setAttribute("aria-pressed",String(button.dataset.sample === key))
+  run()
+}
+for (const button of buttons) button.onclick = () => load(button.dataset.sample)
+for (const input of [$("json"), $("context"), $("reserve")]) input.oninput = () => {
+  if (input === $("json")) for (const button of buttons) button.setAttribute("aria-pressed","false")
+  clearTimeout(timer)
+  if (!previous) $("compare").disabled = true
+  timer = setTimeout(run,120)
+}
+$("pretty").onclick = () => run(true)
+$("clear").onclick = () => {
+  $("json").value = ""
+  $("json").oninput()
+  run()
+  $("json").focus()
+}
+$("compare").onclick = () => {
+  previous = previous ? undefined : report
+  $("compare").textContent = previous ? "Харьцуулалтыг зогсоох" : "Харьцуулах суурь болгох"
+  $("compareNote").hidden = !previous
+  $("compareNote").textContent = previous ? "Суурь оролт ≈ " + format(previous.inputTokens) + " токен. Өөр жишээ сонгох эсвэл хүсэлтээ засаад зөрүүг харна уу." : ""
+  run()
+}
+load("duplicate")
+</script>
+</body>
+</html>

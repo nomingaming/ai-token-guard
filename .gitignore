@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+.env
+.env.*
+.DS_Store
+.ai/
+AGENTS.md
+AGENTS.override.md
+/playground.html
